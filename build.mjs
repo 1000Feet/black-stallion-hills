@@ -15,6 +15,7 @@ const WHATSAPP = 'https://wa.me/50688699765';
 const TEKANA_URL = 'https://tekana.cr';
 const TEKANA_PHONE = '+506 8521 3434';
 const VIDEO_ID = 'nhpQjZYPOCQ';
+const TRIPADVISOR = 'https://www.tripadvisor.com/Attraction_Review-g309253-d17607998-Reviews-Black_Stallion_Eco_Park-Tamarindo_Province_of_Guanacaste.html';
 const FACEBOOK = 'https://www.facebook.com/BlackStallionHills/';
 const PRICES = {
   horse: 75, atv: 75, bbq: 48,
@@ -61,7 +62,7 @@ const T = {
     heroEyebrow: 'Tamarindo · Guanacaste · Costa Rica',
     h1: 'Ride, zip and feast in the Guanacaste hills',
     heroP: 'Black Stallion is a 1,500-acre private eco ranch ten minutes from Tamarindo. Spend the afternoon on horseback, on the zipline or on an ATV, then stay for a ranch BBQ under the stars.',
-    cta1: 'Book a tour', cta2: 'See the tours',
+    award: ['2025 Winner', 'Top 10% Worldwide'], cta1: 'Book a tour', cta2: 'See the tours',
     facts: [['1,500', 'acres of private ranch'], ['10 min', 'drive from Tamarindo'], ['360°', 'views to the Pacific'], ['6:30 PM', 'BBQ served at sunset']],
     toursEyebrow: 'Tours', toursH: 'Four ways to see the ranch',
     toursP: 'Every tour runs on our own land with local guides. Come for one, or combine them and finish with dinner.',
@@ -120,7 +121,7 @@ const T = {
     heroEyebrow: 'Tamarindo · Guanacaste · Costa Rica',
     h1: 'Cabalgue, vuele y cene en las colinas de Guanacaste',
     heroP: 'Black Stallion es una finca ecológica privada de 1.500 acres, a diez minutos de Tamarindo. Pase la tarde a caballo, en el canopy o en ATV, y quédese a la BBQ bajo las estrellas.',
-    cta1: 'Reservar un tour', cta2: 'Ver los tours',
+    award: ['Ganador 2025', 'Top 10% mundial'], cta1: 'Reservar un tour', cta2: 'Ver los tours',
     facts: [['1.500', 'acres de finca privada'], ['10 min', 'en carro desde Tamarindo'], ['360°', 'de vistas hasta el Pacífico'], ['6:30 p. m.', 'BBQ al atardecer']],
     toursEyebrow: 'Tours', toursH: 'Cuatro formas de conocer la finca',
     toursP: 'Todos los tours se hacen en nuestra propia finca, con guías locales. Elija uno, o combínelos y termine con la cena.',
@@ -247,7 +248,9 @@ ${header(t)}
 <main id="main">
 <section class="hero" style="padding:0"><div class="hero-art">${heroImg(t)}</div>
 <div class="wrap"><span class="eyebrow">${t.heroEyebrow}</span><h1>${t.h1}</h1><p>${t.heroP}</p>
-<div class="cta-row"><a class="btn light" href="#book">${t.cta1}</a><a class="btn ghost-light" href="#tours">${t.cta2}</a></div></div></section>
+<div class="cta-row"><a class="btn light" href="#book">${t.cta1}</a><a class="btn ghost-light" href="#tours">${t.cta2}</a></div>
+<a class="award" href="${TRIPADVISOR}" rel="noopener"><img src="/assets/tripadvisor-2025.png" width="200" height="200" alt="Tripadvisor Travellers' Choice Awards 2025">
+<span><b>${t.award[0]}</b>${t.award[1]}</span></a></div></section>
 ${ribbon()}
 <div class="facts"><div class="wrap"><ul>${t.facts.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul></div></div>
 
