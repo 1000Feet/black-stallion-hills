@@ -11,7 +11,7 @@ node build.mjs
 Nessuna dipendenza. Il sito pronto finisce in `dist/`. Netlify lo fa da solo (`netlify.toml`).
 
 - `build.mjs`: testi EN/ES, prezzi, contatti, illustrazioni e modello delle pagine.
-- `src/assets/`: logo (normale e bianco), CSS, JS, favicon, anteprima social.
+- `src/assets/`: logo (normale e bianco), CSS, JS, favicon, anteprima social, foto in `photos/`.
 - Il form `booking` usa Netlify Forms; dopo l'invio porta a `/thanks/` o `/es/gracias/`.
 - `_redirects` (generato) porta i vecchi indirizzi `/en`, `/en/real-estate`, `/en/activity/...` alle nuove sezioni.
 
@@ -26,4 +26,4 @@ I contenuti vengono dai risultati di ricerca pubblici del sito attuale (dicembre
 - Lotti: "circa 1,2 acri" viene dalla pagina Facebook; nessun prezzo pubblicato.
 - Tekana: tariffe e link a tekana.cr.
 - Prenotazione online: il sito attuale ha un motore di prenotazione con pagine per attività; qui c'è una richiesta via form, telefono e WhatsApp.
-- Foto: il sito usa illustrazioni. Le foto vere del ranch vanno aggiunte.
+- Foto: sono quelle del sito attuale, fornite da Angelo il 16/12/2026 (`src/assets/photos/`, WebP). Tekana, canopy nella scheda tour e ATV in galleria sono piccole (600x400): servirebbero gli originali. Per i lotti manca una foto dedicata: c'è la vista dalle colline con la piattaforma del canopy.

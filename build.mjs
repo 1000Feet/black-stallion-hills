@@ -21,79 +21,33 @@ const PRICES = {
   suite: 175, rideSnooze: 270, bbqSnooze: 250,
 };
 
-// ---- Illustrations -----------------------------------------------------------
-const sky = (id, stops) =>
-  `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops
-    .map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-
+// ---- Ribbon and photos -----------------------------------------------------------
 const ribbon = () => `<svg class="ribbon" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 0h1200v9c-150 8-300-8-450 0S450 17 300 9 150 1 0 9z" fill="#252870"/>
 <path d="M0 9c150-8 150 8 300 0s300 8 450 0 300 8 450 0v8c-150 8-300-8-450 0s-300-8-450 0S150 9 0 17z" fill="#fff"/>
 <path d="M0 17c150-8 150 8 300 0s300 8 450 0 300 8 450 0v9H0z" fill="#ec3f30"/></svg>`;
 
-const heroArt = () => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>${sky('hs', [[0, '#11123a'], [.38, '#3a2f7a'], [.62, '#c2496a'], [.8, '#f08a4b'], [1, '#ffd08a']])}
-<radialGradient id="hsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs>
-<rect width="1600" height="900" fill="url(#hs)"/>
-<g fill="#fff" opacity=".7"><circle cx="210" cy="90" r="1.6"/><circle cx="480" cy="52" r="1.2"/><circle cx="760" cy="120" r="1.4"/><circle cx="1010" cy="60" r="1.2"/><circle cx="1320" cy="110" r="1.6"/><circle cx="1480" cy="44" r="1.1"/><circle cx="110" cy="210" r="1.1"/><circle cx="1210" cy="200" r="1.1"/></g>
-<circle cx="1120" cy="560" r="230" fill="url(#hsun)"/>
-<circle cx="1120" cy="560" r="62" fill="#fff0bd"/>
-<rect y="596" width="1600" height="60" fill="#e9865a" opacity=".55"/>
-<path d="M0 610h1600v26H0z" fill="#7c4a86" opacity=".55"/>
-<path d="M0 640c120-60 240-74 380-40s230 20 360-22 250-40 390 6 300 30 470-32v348H0z" fill="#5a3a80"/>
-<path d="M0 700c160-70 300-62 430-20s260 34 400-18 300-46 430 4 220 36 340 0v234H0z" fill="#3b2a6e"/>
-<path d="M0 760c140-50 290-66 450-22s280 40 420-6 270-52 410-8 220 30 320 4v172H0z" fill="#252870"/>
-<path d="M0 820c200-56 360-40 520-8s300 24 460-12 300-30 620 6v94H0z" fill="#161747"/>
-<path d="M0 862c260-40 520-26 800-8s540 6 800-14v60H0z" fill="#0b0c26"/>
-<path d="M150 612C560 668 1020 716 1500 742" fill="none" stroke="#11123a" stroke-width="2.5" opacity=".9"/>
-<path d="M132 560v80M150 560v80M124 566h34M1492 700v70M1510 700v70M1484 706h34" stroke="#11123a" stroke-width="5" fill="none"/>
-<g transform="translate(742 664)" fill="#11123a"><path d="M0 0v20" stroke="#11123a" stroke-width="2.5"/><circle cx="0" cy="26" r="6.5"/><path d="M-5 32h10l3 18 9 14-5 3-11-15-9 14-5-3 8-15z"/></g>
-<g fill="#0b0c26"><path d="M90 640c-18-34 4-62 30-58 10-26 48-24 56 2 26 0 40 30 20 56z"/><path d="M1440 760c-18-30 2-56 26-52 10-22 44-20 50 2 24 0 36 26 18 50z"/></g>
-</svg>`;
-
-const scene = (kind) => {
-  const pal = {
-    zip: [[0, '#2a2d86'], [.7, '#6f6cc0'], [1, '#f3b27a']],
-    horse: [[0, '#3a2f7a'], [.55, '#d05a5f'], [1, '#ffcf87']],
-    atv: [[0, '#1c5d8f'], [.75, '#8fc5d6'], [1, '#f3e2b4']],
-    bbq: [[0, '#0b0c26'], [.7, '#1b1c55'], [1, '#3a2f7a']],
-    stay: [[0, '#11123a'], [.6, '#274a6b'], [1, '#7fb0a0']],
-    lots: [[0, '#2a5c9a'], [.6, '#9cc7e0'], [1, '#fbe6b8']],
-  }[kind];
-  const id = `g-${kind}`;
-  const hills = {
-    zip: ['#3c3a8f', '#252870', '#161747'], horse: ['#7a3f78', '#4a2d70', '#221a4c'],
-    atv: ['#4f8a5b', '#2f6a48', '#173f2e'], bbq: ['#15164a', '#0e0f33', '#07081c'],
-    stay: ['#285a52', '#17403c', '#0b2624'], lots: ['#6aa26a', '#3f7d55', '#225340'],
-  }[kind];
-  const extra = {
-    zip: `<path d="M20 86C140 120 270 150 392 164" fill="none" stroke="#0b0c26" stroke-width="1.6"/>
-<g transform="translate(206 138)" fill="#0b0c26"><path d="M0 0v10" stroke="#0b0c26" stroke-width="1.6"/><circle cy="14" r="4.5"/><path d="M-3.5 18h7l2 12 6 9-3.5 2-7.5-10-6 10-3.5-2 5.5-10z"/></g>
-<path d="M14 60v60M26 60v60M8 66h24" stroke="#0b0c26" stroke-width="3.5" fill="none"/>`,
-    horse: `<circle cx="290" cy="150" r="34" fill="#ffe7a8"/>
-<g fill="#120e2c" transform="translate(120 172)"><path d="M0 26c2-12 14-16 30-15 12 1 22-1 30-9l6-14 9-6 2 8 8 9-4 5-9-3-4 12c-1 10-4 16-9 20l1 27h-5l-4-23H27l-6 23h-5l2-25c-6-3-9-7-10-11l-6 8z"/><path d="M38 12c-2-10 1-17 7-20 5 4 6 10 3 19z"/><circle cx="43" cy="-12" r="5"/><path d="M35-14h17l-2-4H38z"/></g>
-<path d="M0 246h400" stroke="#120e2c" stroke-width="2"/>`,
-    atv: `<path d="M-10 300c70-50 150-64 210-44s120 8 210-40v84H-10z" fill="#c9a36a"/>
-<path d="M60 300c50-30 110-40 150-30" fill="none" stroke="#a37f4a" stroke-width="2" stroke-dasharray="6 7"/>
-<g transform="translate(220 212)" fill="#101425"><circle cx="0" cy="22" r="11"/><circle cx="46" cy="22" r="11"/><path d="M-6 12h44l10-12 8 2-6 14H-2z"/><path d="M14-22c5 0 8 4 8 8l6 12-3 12h-9l-4-18z"/><circle cx="16" cy="-28" r="6.5"/></g>`,
-    bbq: `<g fill="#fff" opacity=".85"><circle cx="40" cy="30" r="1.2"/><circle cx="110" cy="62" r="1"/><circle cx="180" cy="24" r="1.3"/><circle cx="250" cy="70" r="1"/><circle cx="330" cy="36" r="1.3"/><circle cx="370" cy="96" r="1"/><circle cx="70" cy="110" r="1"/><circle cx="296" cy="120" r="1.1"/></g>
-<circle cx="200" cy="226" r="70" fill="#ec3f30" opacity=".18"/><circle cx="200" cy="232" r="38" fill="#ff8a3c" opacity=".3"/>
-<path d="M200 186c12 16 20 26 16 40-3 10-10 14-16 14s-13-4-16-14c-3-12 6-18 8-28 4 4 6 7 6 11 3-7 4-14 2-23z" fill="#ffb347"/>
-<path d="M200 208c6 8 9 13 7 20-1 5-4 7-7 7s-6-2-7-7c-2-7 4-12 7-20z" fill="#fff0bd"/>
-<path d="M168 244l64 12M232 244l-64 12" stroke="#3a2416" stroke-width="7" stroke-linecap="round"/>`,
-    stay: `<g fill="#06171a"><path d="M40 300V170l-26 20 40-70 40 70-26-20v130zM330 300V150l-30 24 46-84 46 84-30-24v150z"/></g>
-<g transform="translate(140 176)"><path d="M-10 40L60 0l70 40z" fill="#0b2624"/><rect x="2" y="40" width="116" height="62" fill="#f1e3c4"/><rect x="16" y="52" width="38" height="34" fill="#ffc861"/><rect x="68" y="52" width="38" height="50" fill="#ffb347"/><path d="M35 52v34M16 69h38" stroke="#0b2624" stroke-width="2"/><rect x="-6" y="102" width="132" height="8" fill="#0b2624"/></g>`,
-    lots: `<path d="M0 188h400v16H0z" fill="#2f6fa8"/><path d="M0 196h400" stroke="#fff" stroke-width="1" opacity=".5"/>
-<g fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 5" opacity=".9"><path d="M60 250l80-18 70 22-78 24z"/><path d="M210 254l76-20 74 20-80 26z"/></g>
-<g transform="translate(118 228)"><path d="M-4 12L16 0l20 12z" fill="#ec3f30"/><rect y="12" width="32" height="16" fill="#fff"/></g>`,
-  }[kind];
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${sky(id, pal)}</defs>
-<rect width="400" height="300" fill="url(#${id})"/>
-<path d="M0 206c50-30 100-34 150-16s90 10 140-12 80-14 110-2v124H0z" fill="${hills[0]}"/>
-<path d="M0 236c60-26 120-22 170-6s100 12 150-8 60-10 80-4v82H0z" fill="${hills[1]}"/>
-<path d="M0 268c80-20 150-14 210-4s120 4 190-10v46H0z" fill="${hills[2]}"/>
-${extra}</svg>`;
+const PHOTOS = {
+  hero: [2000, 1014, 'Zipline rider gliding over the forest at sunset', 'Persona en el canopy sobre el bosque al atardecer'],
+  zip: ['zipline', 600, 400, 'Guest on the zipline above the forest canopy', 'Visitante en el canopy sobre el bosque'],
+  horse: ['horses', 1000, 507, 'Horses grazing in the ranch pasture at sunset', 'Caballos pastando en la finca al atardecer'],
+  atv: ['atv', 1000, 750, 'Red ATV on a ridge at sunset', 'Cuadraciclo rojo en la colina al atardecer'],
+  bbq: ['bbq', 1000, 507, 'BBQ buffet with grilled meats, salads and vegetables', 'Buffet de BBQ con carnes a la parrilla, ensaladas y vegetales'],
+  stay: ['tekana', 600, 400, 'Double suite at Tekana with a king-size bed', 'Suite doble de Tekana con cama king'],
+  lots: ['views', 1400, 710, 'View from the ranch hills across the forest to the Pacific', 'Vista desde las colinas de la finca hasta el Pacífico'],
 };
+const GALLERY = [
+  ['statue-pool', 1000, 507, 'Black stallion statue beside the pool at base camp', 'Estatua del caballo negro junto a la piscina'],
+  ['group', 1000, 750, 'Zipline group in helmets in front of the stallion statues', 'Grupo de canopy con cascos frente a las estatuas de caballos'],
+  ['fruit', 1000, 507, 'Fresh fruit decorated with tropical flowers', 'Fruta fresca decorada con flores tropicales'],
+  ['atv-guests', 600, 400, 'Guests ready to leave on the ATV tour', 'Visitantes listos para salir en el tour de ATV'],
+  ['salsa', 1000, 507, 'Fresh salsa with tortilla chips and a Costa Rican flag', 'Pico de gallo con tortillas y la bandera de Costa Rica'],
+  ['flowers', 1000, 507, 'Pink orchid tree flowers at the ranch', 'Flores rosadas en la finca'],
+];
+const img = ([file, w, h, en, es], t, extra = '') =>
+  `<img src="/assets/photos/${file}.webp" width="${w}" height="${h}" alt="${(t.lang === 'es' ? es : en)}" loading="lazy" decoding="async"${extra}>`;
+const photo = (k, t, extra) => img(PHOTOS[k], t, extra);
+const heroImg = (t) => `<img src="/assets/photos/hero.webp" srcset="/assets/photos/hero-900.webp 900w, /assets/photos/hero.webp 2000w" sizes="100vw" width="2000" height="1014" alt="${t.lang === 'es' ? PHOTOS.hero[3] : PHOTOS.hero[2]}" fetchpriority="high">`;
 
 // ---- Copy ---------------------------------------------------------------------
 const usd = (n) => `$${n}`;
@@ -142,6 +96,7 @@ const T = {
     reP: 'Black Stallion Hills is the residential side of the ranch: a quiet community in the hills, ten minutes from Tamarindo and fifteen from Playa Avellanas.',
     reTicks: ['Home lots of about 1.2 acres', 'Hill, valley and ocean views', 'Beaches, schools and shops within a short drive'],
     reCta: 'Ask about available lots',
+    galEyebrow: 'Gallery', galH: 'Around the ranch',
     visitEyebrow: 'Plan your visit', visitH: 'Before you come',
     visitCards: {
       times: ['Start times', [['Zipline', '9:00 · 9:45 · 11:00 · 2:00'], ['Horseback', '9:00 AM · 3:00 PM'], ['ATV', '9 · 11 · 1 · 3'], ['BBQ', 'About 6:30 PM']]],
@@ -199,6 +154,7 @@ const T = {
     reP: 'Black Stallion Hills es la parte residencial de la finca: una comunidad tranquila en las colinas, a diez minutos de Tamarindo y a quince de Playa Avellanas.',
     reTicks: ['Lotes residenciales de unos 5.000 m² (1,2 acres)', 'Vistas a las colinas, al valle y al mar', 'Playas, escuelas y comercios a pocos minutos'],
     reCta: 'Consultar lotes disponibles',
+    galEyebrow: 'Galería', galH: 'Por la finca',
     visitEyebrow: 'Planifique su visita', visitH: 'Antes de venir',
     visitCards: {
       times: ['Horarios', [['Canopy', '9:00 · 9:45 · 11:00 · 2:00'], ['Cabalgata', '9:00 a. m. · 3:00 p. m.'], ['ATV', '9 · 11 · 1 · 3'], ['BBQ', 'Hacia las 6:30 p. m.']]],
@@ -235,7 +191,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/assets/og.png">
+<meta property="og:image" content="${SITE}/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -278,7 +234,7 @@ const priceBlock = (t, p) => p
 const jsonLd = (t) => JSON.stringify({
   '@context': 'https://schema.org', '@type': 'TouristAttraction',
   name: 'Black Stallion Eco Ranch', url: SITE + t.path, description: t.desc,
-  telephone: PHONE.replace(/ /g, ''), image: `${SITE}/assets/og.png`,
+  telephone: PHONE.replace(/ /g, ''), image: `${SITE}/assets/og.jpg`,
   address: { '@type': 'PostalAddress', addressLocality: 'Tamarindo', addressRegion: 'Guanacaste', addressCountry: 'CR' },
   sameAs: [FACEBOOK],
 });
@@ -286,7 +242,7 @@ const jsonLd = (t) => JSON.stringify({
 const home = (t) => `${head(t, { path: t.path, title: t.title })}
 ${header(t)}
 <main id="main">
-<section class="hero" style="padding:0"><div class="hero-art">${heroArt()}</div>
+<section class="hero" style="padding:0"><div class="hero-art">${heroImg(t)}</div>
 <div class="wrap"><span class="eyebrow">${t.heroEyebrow}</span><h1>${t.h1}</h1><p>${t.heroP}</p>
 <div class="cta-row"><a class="btn light" href="#book">${t.cta1}</a><a class="btn ghost-light" href="#tours">${t.cta2}</a></div></div></section>
 ${ribbon()}
@@ -294,7 +250,7 @@ ${ribbon()}
 
 <section id="tours"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">${t.toursEyebrow}</span><h2>${t.toursH}</h2></div><p class="lede">${t.toursP}</p></div>
-<div class="tours">${t.tours.map((x) => `<article class="tour"><div class="tour-art">${scene(x.k)}</div><div class="tour-body">
+<div class="tours">${t.tours.map((x) => `<article class="tour"><div class="tour-art">${photo(x.k, t)}</div><div class="tour-body">
 <h3>${x.name}</h3><p>${x.p}</p>
 <ul class="specs"><li><span>${t.L.duration}</span><span>${x.duration}</span></li><li><span>${t.L.starts}</span><span>${x.starts}</span></li><li><span>${t.L.good}</span><span>${x.good}</span></li></ul>
 <div class="tour-foot">${priceBlock(t, x.price)}<a class="link" href="#book" data-tour="${esc(x.name)}">${t.bookThis}</a></div>
@@ -314,7 +270,7 @@ ${priceBlock(t, PRICES.bbq).replace('class="price"', 'class="price" style="color
 <p class="note">${t.combosNote}</p></div></section>
 
 <section class="alt" id="stay"><div class="wrap split">
-<div class="art-frame">${scene('stay')}</div>
+<div class="art-frame">${photo('stay', t)}</div>
 <div><span class="eyebrow">${t.stayEyebrow}</span><h2>${t.stayH}</h2><p class="lede" style="margin-top:18px">${t.stayP}</p>
 <div class="stay-rates">${t.stayRates.map(([s, p]) => `<div><span>${s}</span><b>${t.from.toLowerCase()} ${usd(p)}</b></div>`).join('')}</div>
 <ul class="ticks">${t.stayTicks.map((x) => `<li>${x}</li>`).join('')}</ul>
@@ -325,8 +281,12 @@ ${priceBlock(t, PRICES.bbq).replace('class="price"', 'class="price" style="color
 <div><span class="eyebrow">${t.reEyebrow}</span><h2>${t.reH}</h2><p class="lede" style="margin-top:18px">${t.reP}</p>
 <ul class="ticks">${t.reTicks.map((x) => `<li>${x}</li>`).join('')}</ul>
 <a class="btn" href="#book" data-tour="${esc(t.form.lots)}">${t.reCta}</a></div>
-<div class="art-frame">${scene('lots')}</div>
+<div class="art-frame">${photo('lots', t, ' style="object-position:left center"')}</div>
 </div></section>
+
+<section class="gallery-sec" aria-labelledby="gal-h"><div class="wrap">
+<div class="section-head"><div><span class="eyebrow">${t.galEyebrow}</span><h2 id="gal-h">${t.galH}</h2></div></div>
+<div class="gallery">${GALLERY.map((g) => `<figure>${img(g, t)}</figure>`).join('')}</div></div></section>
 
 <section class="alt" id="visit"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">${t.visitEyebrow}</span><h2>${t.visitH}</h2></div></div>
