@@ -16,6 +16,8 @@ const TEKANA_URL = 'https://tekana.cr';
 const TEKANA_PHONE = '+506 8521 3434';
 const VIDEO_ID = 'nhpQjZYPOCQ';
 const TRIPADVISOR = 'https://www.tripadvisor.com/Attraction_Review-g309253-d17607998-Reviews-Black_Stallion_Eco_Park-Tamarindo_Province_of_Guanacaste.html';
+const MAPS_URL = 'https://maps.app.goo.gl/biG8GGZx81iQ8oWXA';
+const GEO = { lat: 10.290556, lng: -85.7890549 };
 const FACEBOOK = 'https://www.facebook.com/BlackStallionHills/';
 const PRICES = {
   horse: 75, atv: 75, bbq: 48,
@@ -100,6 +102,7 @@ const T = {
     reTicks: ['Home lots of about 1.2 acres', 'Hill, valley and ocean views', 'Beaches, schools and shops within a short drive'],
     reCta: 'Ask about available lots',
     galEyebrow: 'Gallery', galH: 'Around the ranch',
+    mapTitle: 'Map: Black Stallion Eco Ranch', mapCta: 'Open in Google Maps',
     visitEyebrow: 'Plan your visit', visitH: 'Before you come',
     visitCards: {
       times: ['Start times', [['Zipline', '9:00 · 9:45 · 11:00 · 2:00'], ['Horseback', '9:00 AM · 3:00 PM'], ['ATV', '9 · 11 · 1 · 3'], ['BBQ', 'About 6:30 PM']]],
@@ -159,6 +162,7 @@ const T = {
     reTicks: ['Lotes residenciales de unos 5.000 m² (1,2 acres)', 'Vistas a las colinas, al valle y al mar', 'Playas, escuelas y comercios a pocos minutos'],
     reCta: 'Consultar lotes disponibles',
     galEyebrow: 'Galería', galH: 'Por la finca',
+    mapTitle: 'Mapa: Black Stallion Eco Ranch', mapCta: 'Abrir en Google Maps',
     visitEyebrow: 'Planifique su visita', visitH: 'Antes de venir',
     visitCards: {
       times: ['Horarios', [['Canopy', '9:00 · 9:45 · 11:00 · 2:00'], ['Cabalgata', '9:00 a. m. · 3:00 p. m.'], ['ATV', '9 · 11 · 1 · 3'], ['BBQ', 'Hacia las 6:30 p. m.']]],
@@ -240,6 +244,7 @@ const jsonLd = (t) => JSON.stringify({
   name: 'Black Stallion Eco Ranch', url: SITE + t.path, description: t.desc,
   telephone: PHONE.replace(/ /g, ''), image: `${SITE}/assets/og.jpg`,
   address: { '@type': 'PostalAddress', addressLocality: 'Tamarindo', addressRegion: 'Guanacaste', addressCountry: 'CR' },
+  geo: { '@type': 'GeoCoordinates', latitude: GEO.lat, longitude: GEO.lng }, hasMap: MAPS_URL,
   sameAs: [FACEBOOK],
 });
 
@@ -306,7 +311,10 @@ ${priceBlock(t, PRICES.bbq).replace('class="price"', 'class="price" style="color
 <div class="visit-card"><h3>${t.visitCards.times[0]}</h3><ul class="times">${t.visitCards.times[1].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>
 <div class="visit-card"><h3>${t.visitCards.bring[0]}</h3><ul>${t.visitCards.bring[1].map((x) => `<li>${x}</li>`).join('')}</ul></div>
 <div class="visit-card"><h3>${t.visitCards.there[0]}</h3><ul>${t.visitCards.there[1].map((x) => `<li>${x}</li>`).join('')}</ul></div>
-</div></div></section>
+</div>
+<div class="map"><iframe src="https://www.google.com/maps?q=${GEO.lat},${GEO.lng}&z=13&hl=${t.lang}&output=embed" title="${t.mapTitle}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<p class="map-cta"><a class="btn" href="${MAPS_URL}" rel="noopener">${t.mapCta}</a></p>
+</div></section>
 
 <section class="book" id="book"><div class="wrap book-grid">
 <div><span class="eyebrow">${t.bookEyebrow}</span><h2>${t.bookH}</h2><p class="lede" style="margin-top:18px">${t.bookP}</p>
