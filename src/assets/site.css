@@ -268,3 +268,17 @@ form .btn { justify-content: center; width: 100%; }
 .hero-logo { position: absolute; right: 0; top: clamp(36px, 4.5vw, 64px); width: clamp(260px, 27vw, 400px); height: auto;
   filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
 @media (max-width: 900px) { .hero-logo { display: none; } }
+
+/* Hero: centred composition with the logo on top (desktop) */
+@media (min-width: 901px) {
+  .hero .wrap { text-align: center; padding-top: clamp(32px, 3.6vw, 52px); }
+  .hero-logo { position: static; display: block; margin: 0 auto 22px; width: clamp(250px, 23vw, 330px); }
+  .hero h1 { max-width: 24ch; margin-inline: auto; }
+  .hero p { max-width: 62ch; margin-inline: auto; }
+  .hero .cta-row { justify-content: center; }
+  .hero-art::after { background: linear-gradient(0deg, rgba(10,10,30,.62), rgba(10,10,30,.5)); }
+}
+@media (min-width: 901px) {
+  .hero .wrap { padding-bottom: clamp(40px, 4.5vw, 64px); }
+  .award { bottom: clamp(40px, 4.5vw, 64px); }
+}
