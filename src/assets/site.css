@@ -263,3 +263,8 @@ form .btn { justify-content: center; width: 100%; }
 .award b { display: block; font: 600 1.25rem/1.2 var(--display); }
 .award:hover { background: rgba(10,10,30,.75); }
 @media (max-width: 900px) { .award { position: static; margin-top: 26px; width: fit-content; } .award img { width: 60px; height: 60px; } }
+
+/* Large logo on the hero, outlined in white */
+.hero-logo { position: absolute; right: 0; top: clamp(36px, 4.5vw, 64px); width: clamp(260px, 27vw, 400px); height: auto;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
+@media (max-width: 900px) { .hero-logo { display: none; } }
