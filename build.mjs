@@ -14,6 +14,7 @@ const PHONE_HREF = 'tel:+50688699765';
 const WHATSAPP = 'https://wa.me/50688699765';
 const TEKANA_URL = 'https://tekana.cr';
 const TEKANA_PHONE = '+506 8521 3434';
+const VIDEO_ID = 'nhpQjZYPOCQ';
 const FACEBOOK = 'https://www.facebook.com/BlackStallionHills/';
 const PRICES = {
   horse: 75, atv: 75, bbq: 48,
@@ -87,6 +88,7 @@ const T = {
       { name: 'Canopy Zipline + ATV', p: 'One hour on the zipline and one on the quad. Adults only.', price: PRICES.zipAtv },
     ],
     combosNote: 'Prices are per person in US dollars and are starting rates. We confirm the final price when you book.',
+    videoLabel: 'Play the Black Stallion Eco Ranch video', videoCap: 'Watch the ranch in action',
     stayEyebrow: 'Stay at the ranch', stayH: 'Tekana, a boutique jungle retreat',
     stayP: 'Wake up inside the ranch. The double suite has a king-size bed and large windows that look straight into the jungle.',
     stayTicks: ['Breakfast, parking and Wi-Fi included', 'Check-in and check-out at 12:00', 'Packages for two with a horseback ride or the BBQ'],
@@ -145,6 +147,7 @@ const T = {
       { name: 'Canopy + ATV', p: 'Una hora de canopy y una de cuadraciclo. Solo adultos.', price: PRICES.zipAtv },
     ],
     combosNote: 'Precios por persona en dólares estadounidenses, a partir de la tarifa indicada. Confirmamos el precio final al reservar.',
+    videoLabel: 'Reproducir el video de Black Stallion Eco Ranch', videoCap: 'Vea la finca en acción',
     stayEyebrow: 'Hospédese en la finca', stayH: 'Tekana, un retiro boutique en la selva',
     stayP: 'Despierte dentro de la finca. La suite doble tiene cama king y ventanales que dan directamente a la selva.',
     stayTicks: ['Desayuno, parqueo y wifi incluidos', 'Entrada y salida a las 12:00', 'Paquetes para dos con cabalgata o BBQ'],
@@ -267,7 +270,12 @@ ${priceBlock(t, PRICES.bbq).replace('class="price"', 'class="price" style="color
 <section id="combos"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">${t.combosEyebrow}</span><h2>${t.combosH}</h2></div><p class="lede">${t.combosP}</p></div>
 <div class="combos">${t.combos.map((c) => `<div class="combo"><h3>${c.name}</h3><p>${c.p}</p>${priceBlock(t, c.price)}<a class="link" href="#book" data-tour="${esc(c.name)}">${t.bookThis}</a></div>`).join('')}</div>
-<p class="note">${t.combosNote}</p></div></section>
+<p class="note">${t.combosNote}</p>
+<a class="video" href="https://www.youtube.com/watch?v=${VIDEO_ID}" data-video="${VIDEO_ID}" rel="noopener" aria-label="${t.videoLabel}">
+<img src="https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg'" width="1280" height="720" alt="" loading="lazy" decoding="async">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+<span class="video-cap">${t.videoCap}</span></a>
+</div></section>
 
 <section class="alt" id="stay"><div class="wrap split">
 <div class="art-frame">${photo('stay', t)}</div>

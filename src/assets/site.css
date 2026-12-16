@@ -245,3 +245,13 @@ form .btn { justify-content: center; width: 100%; }
 .visit-card { border: 1px solid var(--line); border-radius: var(--r); background: #fff; padding: 26px; }
 .contact-list li { border: 1px solid rgba(255,255,255,.18); border-radius: var(--r-sm); padding: 16px 20px; margin-bottom: 10px; }
 .facts li { border-radius: 0; }
+
+/* Video */
+.video { position: relative; display: block; margin-top: 40px; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--navy-deep); color: #fff; text-decoration: none; }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,30,.6), transparent 45%); }
+.video.playing::after, .video.playing .play, .video.playing .video-cap { display: none; }
+.play { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: var(--red); display: grid; place-items: center; padding-left: 4px; transition: transform .2s; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.video:hover .play { transform: translate(-50%, -50%) scale(1.08); }
+.video-cap { position: absolute; z-index: 1; left: 28px; bottom: 22px; font: 600 clamp(1.1rem, 2.2vw, 1.6rem)/1.2 var(--display); }
+@media (prefers-reduced-motion: reduce) { .play { transition: none; } }

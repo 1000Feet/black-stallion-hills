@@ -19,3 +19,17 @@ document.querySelectorAll('[data-tour]').forEach((a) => {
     if (opt) select.value = opt.value;
   });
 });
+// Video: load the YouTube player only when asked
+document.querySelectorAll('[data-video]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (a.classList.contains('playing')) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0';
+    f.title = a.getAttribute('aria-label');
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    a.classList.add('playing');
+    a.appendChild(f);
+  });
+});
