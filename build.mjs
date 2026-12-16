@@ -249,7 +249,7 @@ ${header(t)}
 <section class="hero" style="padding:0"><div class="hero-art">${heroImg(t)}</div>
 <div class="wrap"><span class="eyebrow">${t.heroEyebrow}</span><h1>${t.h1}</h1><p>${t.heroP}</p>
 <div class="cta-row"><a class="btn light" href="#book">${t.cta1}</a><a class="btn ghost-light" href="#tours">${t.cta2}</a></div>
-<img class="hero-logo" src="/assets/logo.svg" width="190" height="77" alt="" aria-hidden="true">
+<img class="hero-logo" src="/assets/logo-outline.svg" width="196" height="83" alt="" aria-hidden="true">
 <a class="award" href="${TRIPADVISOR}" rel="noopener"><img src="/assets/tripadvisor-2025.png" width="200" height="200" alt="Tripadvisor Travellers' Choice Awards 2025">
 <span><b>${t.award[0]}</b>${t.award[1]}</span></a></div></section>
 ${ribbon()}
