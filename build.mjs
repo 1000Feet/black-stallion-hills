@@ -32,7 +32,7 @@ const ribbon = () => `<svg class="ribbon" viewBox="0 0 1200 26" preserveAspectRa
 <path d="M0 17c150-8 150 8 300 0s300 8 450 0 300 8 450 0v9H0z" fill="#ec3f30"/></svg>`;
 
 const PHOTOS = {
-  hero: [2000, 1014, 'Zipline rider gliding over the forest at sunset', 'Persona en el canopy sobre el bosque al atardecer'],
+  hero: [1280, 720, 'Drone footage of the zipline over the ranch hills', 'Tomas aéreas del canopy sobre las colinas de la finca'],
   zip: ['zipline', 600, 400, 'Guest on the zipline above the forest canopy', 'Visitante en el canopy sobre el bosque'],
   horse: ['horses', 1000, 507, 'Horses grazing in the ranch pasture at sunset', 'Caballos pastando en la finca al atardecer'],
   atv: ['atv', 1000, 750, 'Red ATV on a ridge at sunset', 'Cuadraciclo rojo en la colina al atardecer'],
@@ -51,7 +51,9 @@ const GALLERY = [
 const img = ([file, w, h, en, es], t, extra = '') =>
   `<img src="/assets/photos/${file}.webp" width="${w}" height="${h}" alt="${(t.lang === 'es' ? es : en)}" loading="lazy" decoding="async"${extra}>`;
 const photo = (k, t, extra) => img(PHOTOS[k], t, extra);
-const heroImg = (t) => `<img src="/assets/photos/hero.webp" srcset="/assets/photos/hero-900.webp 900w, /assets/photos/hero.webp 2000w" sizes="100vw" width="2000" height="1014" alt="${t.lang === 'es' ? PHOTOS.hero[3] : PHOTOS.hero[2]}" fetchpriority="high">`;
+const heroVideo = (t) => `<video autoplay muted loop playsinline preload="metadata" poster="/assets/photos/hero-poster.webp" aria-label="${t.lang === 'es' ? PHOTOS.hero[3] : PHOTOS.hero[2]}">
+<source src="/assets/hero-small.mp4" type="video/mp4" media="(max-width: 700px)">
+<source src="/assets/hero.mp4" type="video/mp4"></video>`;
 
 // ---- Copy ---------------------------------------------------------------------
 const usd = (n) => `$${n}`;
@@ -251,7 +253,7 @@ const jsonLd = (t) => JSON.stringify({
 const home = (t) => `${head(t, { path: t.path, title: t.title })}
 ${header(t)}
 <main id="main">
-<section class="hero" style="padding:0"><div class="hero-art">${heroImg(t)}</div>
+<section class="hero" style="padding:0"><div class="hero-art">${heroVideo(t)}</div>
 <div class="wrap"><img class="hero-logo" src="/assets/logo-outline.svg" width="196" height="83" alt="" aria-hidden="true">
 <span class="eyebrow">${t.heroEyebrow}</span><h1>${t.h1}</h1><p>${t.heroP}</p>
 <div class="cta-row"><a class="btn light" href="#book">${t.cta1}</a><a class="btn ghost-light" href="#tours">${t.cta2}</a></div>

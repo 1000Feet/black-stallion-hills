@@ -33,3 +33,9 @@ document.querySelectorAll('[data-video]').forEach((a) => {
     a.appendChild(f);
   });
 });
+// Hero video: keep it still for people who ask for less motion
+const heroVideo = document.querySelector('.hero-art video');
+if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  heroVideo.removeAttribute('autoplay');
+  heroVideo.pause();
+}
